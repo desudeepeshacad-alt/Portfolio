@@ -5,7 +5,7 @@ const stats = [
   { label: "University", value: "VIT-AP" },
   { label: "CGPA", value: "8.55 / 10" },
   { label: "Graduation", value: "2027" },
-  { label: "Core", value: "AI & ML" },
+  { label: "Specialization", value: "Core" },
   { label: "Focus", value: "Full-Stack + ML" },
 ];
 
