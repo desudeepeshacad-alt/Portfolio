@@ -1,10 +1,12 @@
 import { SectionHeading } from "./SectionHeading.jsx";
+import Reveal from "./Reveal.jsx";
 
 export default function About() {
   return (
     <section id="about" className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
       <SectionHeading eyebrow="ABOUT" title="About Me" center />
 
+      <Reveal>
       <div className="mt-8 max-w-3xl mx-auto text-center text-lg text-[var(--color-muted)] leading-relaxed">
         <p>
           I&apos;m a Computer Science student at VIT-AP University who likes
@@ -22,6 +24,7 @@ export default function About() {
           <InfoRow label="Phone" value="+91 9121599176" />
         </div>
       </div>
+      </Reveal>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { SectionHeading } from "./SectionHeading.jsx";
+import Reveal from "./Reveal.jsx";
 
 
 const education = [
@@ -13,14 +14,14 @@ const education = [
   {
     school: "FIITJEE Junior College",
     detail: "Class XII — Telangana State Board of Intermediate Education (TSBIE)",
-    grade: null,
+    grade: "Grade: 93.3%",
     place: "Hyderabad, Telangana",
     when: "2021 — 2023",
   },
   {
     school: "Sri Chaitanya High School",
     detail: "Class X — AP State Board of Secondary Education (BSEAP)",
-    grade: null,
+    grade: "Grade: 100%",
     place: "Narasaraopet, Andhra Pradesh",
     when: "2020 — 2021",
   },
@@ -37,16 +38,16 @@ export default function Education() {
       <div className="mt-12 relative max-w-2xl mx-auto">
         <div className="absolute left-[9px] top-2 bottom-2 w-px bg-[var(--color-line)]" />
         <div className="flex flex-col gap-8">
-          {education.map((e) => (
-            <div key={e.school} className="relative pl-9">
+          {education.map((e, i) => (
+            <Reveal key={e.school} delay={i * 100} className="relative pl-9">
               <span
                 className={`absolute left-0 top-1.5 w-[19px] h-[19px] rounded-full border-4 ${
                   e.current
-                    ? "bg-[var(--color-accent)] border-[#ede9fe]"
-                    : "bg-white border-[var(--color-line)]"
+                    ? "bg-[var(--color-accent)] border-[var(--color-bg)] shadow-[0_0_0_4px_rgba(139,92,246,0.25)]"
+                    : "bg-[var(--color-surface)] border-[var(--color-line)]"
                 }`}
               />
-              <div className="rounded-xl border border-[var(--color-line)] bg-white shadow-sm px-5 py-4">
+              <div className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-sm px-5 py-4 hover:border-[var(--color-accent)] transition-colors">
                 <span className="mono text-xs font-semibold text-[var(--color-accent)]">
                   {e.when}
                 </span>
@@ -61,7 +62,7 @@ export default function Education() {
                   )}
                 </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

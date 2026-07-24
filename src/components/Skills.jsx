@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { SectionHeading } from "./SectionHeading.jsx";
+import Reveal from "./Reveal.jsx";
 
 const categories = {
   Languages: ["Python", "Java", "OOPs", "HTML", "CSS", "JavaScript", "SQL"],
@@ -42,7 +43,8 @@ export default function Skills() {
         ))}
       </div>
 
-      <div className="mt-8 rounded-2xl border border-[var(--color-line)] bg-white shadow-sm p-6 md:p-8 max-w-3xl mx-auto">
+      <Reveal delay={100}>
+      <div className="mt-8 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-sm p-6 md:p-8 max-w-3xl mx-auto">
         <div className="flex flex-col gap-6">
           {visible.map(([label, items]) => (
             <div key={label}>
@@ -55,7 +57,7 @@ export default function Skills() {
                 {items.map((item) => (
                   <span
                     key={item}
-                    className="text-sm font-medium px-4 py-2 rounded-lg bg-[var(--color-surface)] border border-[var(--color-line)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors"
+                    className="text-sm font-medium px-4 py-2 rounded-lg bg-[var(--color-surface-2)] border border-[var(--color-line)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] hover:-translate-y-0.5 transition-all"
                   >
                     {item}
                   </span>
@@ -65,6 +67,7 @@ export default function Skills() {
           ))}
         </div>
       </div>
+      </Reveal>
     </section>
   );
 }

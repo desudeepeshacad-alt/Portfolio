@@ -1,4 +1,6 @@
 import { SectionHeading } from "./SectionHeading.jsx";
+import Reveal from "./Reveal.jsx";
+import TiltCard from "./TiltCard.jsx";
 
 const certs = [
   {
@@ -42,11 +44,9 @@ export default function Certifications() {
       <SectionHeading eyebrow="VERIFIED" title="Certifications" center />
 
       <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {certs.map((c) => (
-          <div
-            key={c.name}
-            className="rounded-2xl border border-[var(--color-line)] bg-white shadow-sm p-6 flex flex-col"
-          >
+        {certs.map((c, i) => (
+          <Reveal key={c.name} delay={(i % 3) * 100}>
+          <TiltCard maxTilt={5} className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-sm p-6 flex flex-col h-full">
             <div className="w-10 h-10 rounded-lg gradient-btn flex items-center justify-center mb-4">
               <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white">
                 <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="white" strokeWidth="1.6" strokeLinejoin="round" />
@@ -63,7 +63,8 @@ export default function Certifications() {
             >
               View Certificate
             </a>
-          </div>
+          </TiltCard>
+          </Reveal>
         ))}
       </div>
     </section>

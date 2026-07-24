@@ -1,15 +1,17 @@
+import Reveal from "./Reveal.jsx";
+
 const stats = [
   { label: "Education", value: "B.Tech CSE" },
   { label: "University", value: "VIT-AP" },
   { label: "CGPA", value: "8.55 / 10" },
   { label: "Graduation", value: "2027" },
-  { label: "Specialization", value: "AI & ML" },
+  { label: "Core", value: "AI & ML" },
   { label: "Focus", value: "Full-Stack + ML" },
 ];
 
 export default function Hero() {
   return (
-    <header id="home" className="dot-veil border-b border-[var(--color-line)]">
+    <header id="home" className="dot-veil border-b border-[var(--color-line)] relative">
       <div className="max-w-6xl mx-auto px-6 md:px-10 pt-28 pb-16 md:pt-36">
         <div className="grid md:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
           <div className="fade-up">
@@ -67,7 +69,7 @@ export default function Hero() {
 
           <div className="flex justify-center md:justify-end fade-up" style={{ animationDelay: "0.15s" }}>
             <div className="relative float-slow">
-              <div className="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-white shadow-[0_20px_50px_-15px_rgba(109,40,217,0.35)] bg-[var(--color-surface)]">
+              <div className="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-[var(--color-bg)] shadow-[0_20px_50px_-15px_rgba(109,40,217,0.35)] bg-[var(--color-surface)]">
                 <img
                   src="/deepesh.jpg"
                   alt="Deepesh Desu"
@@ -78,7 +80,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-16 rounded-2xl border border-[var(--color-line)] bg-white shadow-sm p-6 md:p-8">
+        <Reveal delay={100}>
+        <div className="mt-16 rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-sm p-6 md:p-8">
           <h2 className="text-lg font-bold mb-5">
             Quick <span className="gradient-text">Overview</span>
           </h2>
@@ -86,7 +89,7 @@ export default function Hero() {
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="rounded-xl bg-[var(--color-surface)] px-4 py-4 text-center"
+                className="rounded-xl bg-[var(--color-surface-2)] px-4 py-4 text-center hover:bg-[var(--color-line)] transition-colors"
               >
                 <p className="mono text-[11px] tracking-wide text-[var(--color-accent)] uppercase mb-1">
                   {s.label}
@@ -96,6 +99,7 @@ export default function Hero() {
             ))}
           </div>
         </div>
+        </Reveal>
       </div>
     </header>
   );

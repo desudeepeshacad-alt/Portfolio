@@ -1,21 +1,9 @@
 import { useState } from "react";
 import { SectionHeading } from "./SectionHeading.jsx";
+import Reveal from "./Reveal.jsx";
+import TiltCard from "./TiltCard.jsx";
 
 const projects = [
-  {
-    name: "Personal Portfolio Website",
-    subtitle: "This site — React, Vite & Tailwind CSS",
-    when: "Live Demo",
-    categories: ["Web Dev"],
-    tech: ["React", "Vite", "Tailwind CSS"],
-    points: [
-      "Engineered a responsive single-page application using React and Vite to dynamically showcase projects, skills, and academic achievements.",
-      "Built a scalable, modular frontend with reusable components (Hero, Projects, Education, Skills), keeping the codebase clean and maintainable.",
-      "Optimized for deployment readiness using Vite's build tooling to compile and minify static assets for fast load times.",
-    ],
-    live: "https://deepesh-desu-portfolio.vercel.app/",
-    code: "https://github.com/desudeepeshacad-alt/Portfolio",
-  },
   {
     name: "EchoQuery",
     subtitle: "Voice-Driven Enterprise Analytics Engine",
@@ -119,10 +107,11 @@ export default function Projects() {
       </div>
 
       <div className="mt-10 grid md:grid-cols-2 gap-6">
-        {visible.map((p) => (
-          <article
-            key={p.name}
-            className="rounded-2xl border border-[var(--color-line)] bg-white shadow-sm p-6 md:p-7 hover:shadow-md hover:-translate-y-0.5 transition-all"
+        {visible.map((p, i) => (
+          <Reveal key={p.name} delay={(i % 2) * 120}>
+          <TiltCard
+            maxTilt={4}
+            className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] shadow-sm p-6 md:p-7 h-full hover:shadow-xl hover:shadow-[rgba(139,92,246,0.15)]"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -131,7 +120,7 @@ export default function Projects() {
               </div>
               <div className="flex flex-col items-end gap-1 shrink-0">
                 {p.metric && (
-                  <span className="mono text-xs px-2.5 py-1 rounded-full bg-[var(--color-surface)] text-[var(--color-accent)] font-semibold">
+                  <span className="mono text-xs px-2.5 py-1 rounded-full bg-[var(--color-surface-2)] text-[var(--color-accent)] font-semibold">
                     {p.metric}
                   </span>
                 )}
@@ -142,8 +131,8 @@ export default function Projects() {
             </div>
 
             <ul className="mt-4 flex flex-col gap-2">
-              {p.points.map((pt, i) => (
-                <li key={i} className="flex gap-2.5 text-sm text-[var(--color-muted)] leading-relaxed">
+              {p.points.map((pt, i2) => (
+                <li key={i2} className="flex gap-2.5 text-sm text-[var(--color-muted)] leading-relaxed">
                   <span className="text-[var(--color-accent)] shrink-0">•</span>
                   {pt}
                 </li>
@@ -154,7 +143,7 @@ export default function Projects() {
               {p.tech.map((t) => (
                 <span
                   key={t}
-                  className="text-xs font-medium px-2.5 py-1 rounded-md bg-[var(--color-surface)] text-[var(--color-muted)] border border-[var(--color-line)]"
+                  className="text-xs font-medium px-2.5 py-1 rounded-md bg-[var(--color-surface-2)] text-[var(--color-muted)] border border-[var(--color-line)]"
                 >
                   {t}
                 </span>
@@ -177,7 +166,7 @@ export default function Projects() {
                   href={p.live}
                   target="_blank"
                   rel="noreferrer"
-                  className="gradient-btn text-white text-sm font-semibold px-4 py-2 rounded-full hover:opacity-90 transition-opacity"
+                  className="gradient-btn text-white text-sm font-semibold px-4 py-2 rounded-full hover:opacity-90 hover:scale-105 transition-all"
                 >
                   Live Demo
                 </a>
@@ -187,13 +176,14 @@ export default function Projects() {
                   href={p.badge}
                   target="_blank"
                   rel="noreferrer"
-                  className="gradient-btn text-white text-sm font-semibold px-4 py-2 rounded-full hover:opacity-90 transition-opacity"
+                  className="gradient-btn text-white text-sm font-semibold px-4 py-2 rounded-full hover:opacity-90 hover:scale-105 transition-all"
                 >
                   View Badge
                 </a>
               )}
             </div>
-          </article>
+          </TiltCard>
+          </Reveal>
         ))}
       </div>
     </section>
