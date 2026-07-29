@@ -8,7 +8,7 @@ const education = [
     detail: "Bachelor of Technology in Computer Science",
     grade: "CGPA: 8.55 / 10",
     place: "Amaravati, Andhra Pradesh",
-    when: "Sep 2023 — May 2027",
+    when: "Sep 2023 — Present",
     current: true,
   },
   {
