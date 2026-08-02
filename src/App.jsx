@@ -2,6 +2,7 @@ import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Education from "./components/Education.jsx";
+import Experience from "./components/Experience.jsx";
 import Skills from "./components/Skills.jsx";
 import Projects from "./components/Projects.jsx";
 import Certifications from "./components/Certifications.jsx";
@@ -20,6 +21,7 @@ export default function App() {
         <Hero />
         <About />
         <Education />
+        <Experience />
         <Skills />
         <Projects />
         <Certifications />

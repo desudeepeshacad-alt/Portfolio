@@ -3,8 +3,17 @@ import { SectionHeading } from "./SectionHeading.jsx";
 import Reveal from "./Reveal.jsx";
 
 const categories = {
-  Languages: ["Python", "Java", "OOPs", "HTML", "CSS", "JavaScript", "SQL"],
-  "Tools & Deployment": ["AWS", "Flask (REST APIs)", "Render", "GitHub", "VS Code", "MS Office"],
+  Languages: ["Python", "SQL", "Java", "JavaScript", "HTML", "CSS"],
+  "Data Science & ML": [
+    "Pandas",
+    "NumPy",
+    "Scikit-Learn",
+    "TensorFlow/Keras",
+    "Statistical Analysis",
+    "Feature Engineering",
+  ],
+  "Business Tools": ["Microsoft Excel", "MS Office"],
+  "Cloud & Deployment": ["AWS", "Flask (REST APIs)", "Render", "Vercel", "GitHub", "VS Code"],
 };
 
 const tabs = ["View All", ...Object.keys(categories)];
