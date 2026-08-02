@@ -61,6 +61,19 @@ const projects = [
     live: "https://stock-market-consultant-agent-9ss6.onrender.com",
     code: "https://github.com/desudeepeshacad-alt/stock-market-consultant-agent",
   },
+  {
+    name: "AWS Cloud Architecture & Foundation Labs",
+    subtitle: "AWS Academy",
+    when: "October 2025",
+    categories: ["Cloud/DevOps"],
+    tech: ["EC2", "RDS", "CloudWatch", "CloudFormation", "Lambda", "VPC", "IAM"],
+    points: [
+      "Architected fault-tolerant compute and database tiers (EC2, RDS) governed by CloudWatch metrics, using Application Load Balancers and Auto Scaling for dynamic traffic distribution.",
+      "Automated resource provisioning and enforced deployment compliance using CloudFormation and Service Catalog, integrating AWS Lambda for event-driven, serverless compute.",
+      "Secured cloud infrastructure by designing custom VPCs, isolating backend databases in private subnets, and enforcing least-privilege access using IAM.",
+    ],
+    badge: "https://www.credly.com/badges/fac1a536-4606-4d3b-80d7-a34d2816bd8a",
+  },
 ];
 
 const tabs = ["All", "AI/ML", "Web Dev", "Cloud/DevOps"];
